@@ -1,0 +1,20 @@
+# ConfigMap: armazena dados de configuração NÃO sensíveis em pares chave/valor.
+# Pode ser consumido como variável de ambiente, arquivo ou argumento.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: demo
+data:
+  APP_ENV: "production"
+  APP_LOG_LEVEL: "info"
+  WELCOME_MESSAGE: "Bem-vindo à live de Kubernetes!"
+  # exemplo de arquivo inteiro como valor
+  nginx.conf: |
+    server {
+      listen 80;
+      location / {
+        return 200 'Hello from ConfigMap\n';
+        add_header Content-Type text/plain;
+      }
+    }

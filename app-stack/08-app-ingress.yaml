@@ -1,0 +1,34 @@
+# Ingress que expõe a aplicação para fora do cluster.
+# No kind, com a configuração de extraPortMappings (80/443), o host "app.local" estará
+# acessível em http://app.local (após adicionar a entrada no /etc/hosts).
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: app
+  namespace: app-stack
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: app.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: app
+                port:
+                  number: 80
+    # Também responde direto em localhost (sem precisar mexer no /etc/hosts)
+    - host: localhost
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: app
+                port:
+                  number: 80

@@ -1,0 +1,71 @@
+# Deployment da aplicação web
+# - Espera o Postgres ficar pronto via initContainer
+# - Consome configuração via ConfigMap e credenciais via Secret
+# - É exposta por um Service (07) e roteada externamente pelo Ingress (08)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app
+  namespace: app-stack
+  labels:
+    app: app
+spec:
+  replicas: 4
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app: app
+  template:
+    metadata:
+      labels:
+        app: app
+    spec:
+      initContainers:
+        - name: wait-for-postgres
+          image: busybox:1.36
+          command:
+            - sh
+            - -c
+            - |
+              echo "Aguardando Postgres em $POSTGRES_HOST:$POSTGRES_PORT..."
+              until nc -z $POSTGRES_HOST $POSTGRES_PORT; do
+                echo "  -> ainda não disponível, aguardando 2s..."
+                sleep 2
+              done
+              echo "Postgres pronto!"
+          envFrom:
+            - configMapRef:
+                name: app-config
+      containers:
+        - name: app
+          image: nginxdemos/hello:plain-text
+          ports:
+            - containerPort: 80
+          envFrom:
+            - configMapRef:
+                name: app-config
+            - secretRef:
+                name: app-secret
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "200m"
+              memory: "128Mi"
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 10
+            periodSeconds: 10

@@ -1,0 +1,37 @@
+# DaemonSet: roda 1 Pod em CADA nó do cluster.
+# Usado para agentes de log, métricas, rede, etc.
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: node-logger
+  namespace: demo
+  labels:
+    app: node-logger
+spec:
+  selector:
+    matchLabels:
+      app: node-logger
+  template:
+    metadata:
+      labels:
+        app: node-logger
+    spec:
+      tolerations:
+        # Permite demonstrar 1 Pod por node também no control-plane do kind.
+        - key: node-role.kubernetes.io/control-plane
+          operator: Exists
+          effect: NoSchedule
+      containers:
+        - name: logger
+          image: busybox:1.36
+          args:
+            - /bin/sh
+            - -c
+            - "while true; do echo [$(date)] hello from $(hostname); sleep 10; done"
+          resources:
+            requests:
+              cpu: "10m"
+              memory: "16Mi"
+            limits:
+              cpu: "50m"
+              memory: "32Mi"

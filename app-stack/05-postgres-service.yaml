@@ -1,0 +1,16 @@
+# Service headless para o Postgres (acessível como "postgres" dentro do namespace)
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres
+  namespace: app-stack
+  labels:
+    app: postgres
+spec:
+  clusterIP: None
+  selector:
+    app: postgres
+  ports:
+    - name: postgres
+      port: 5432
+      targetPort: 5432

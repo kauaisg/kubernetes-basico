@@ -1,0 +1,49 @@
+# StatefulSet: para workloads com ESTADO (bancos, filas, etc).
+# Garante: nomes estáveis (pod-0, pod-1...), storage por réplica e ordem de criação.
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: web-stateful
+  namespace: demo
+spec:
+  serviceName: "web-stateful"
+  replicas: 2
+  selector:
+    matchLabels:
+      app: web-stateful
+  template:
+    metadata:
+      labels:
+        app: web-stateful
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.27-alpine
+          ports:
+            - containerPort: 80
+              name: web
+          volumeMounts:
+            - name: data
+              mountPath: /usr/share/nginx/html
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes: [ "ReadWriteOnce" ]
+        resources:
+          requests:
+            storage: 200Mi
+---
+# Headless Service exigido pelo StatefulSet (clusterIP: None)
+apiVersion: v1
+kind: Service
+metadata:
+  name: web-stateful
+  namespace: demo
+spec:
+  clusterIP: None
+  selector:
+    app: web-stateful
+  ports:
+    - port: 80
+      name: web

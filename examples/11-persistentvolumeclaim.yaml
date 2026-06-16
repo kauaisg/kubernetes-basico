@@ -1,0 +1,14 @@
+# PersistentVolumeClaim (PVC): "pedido" de storage feito pela aplicação.
+# O k8s liga (bind) o PVC a um PV compatível.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: demo-pvc
+  namespace: demo
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: manual
+  resources:
+    requests:
+      storage: 500Mi

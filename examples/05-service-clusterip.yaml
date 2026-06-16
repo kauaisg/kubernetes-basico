@@ -1,0 +1,15 @@
+# Service ClusterIP: expõe Pods APENAS dentro do cluster.
+# É o tipo DEFAULT e mais usado para comunicação interna entre serviços.
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-clusterip
+  namespace: demo
+spec:
+  type: ClusterIP
+  selector:
+    app: nginx
+  ports:
+    - name: http
+      port: 80          # porta do Service
+      targetPort: 80    # porta do container

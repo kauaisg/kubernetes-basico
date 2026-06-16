@@ -1,0 +1,21 @@
+# LimitRange: define limites/padrões por container ou Pod dentro do namespace.
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: demo-limits
+  namespace: demo
+spec:
+  limits:
+    - type: Container
+      default:           # limites aplicados se o pod não definir
+        cpu: "500m"
+        memory: "256Mi"
+      defaultRequest:    # requests aplicados se o pod não definir
+        cpu: "100m"
+        memory: "64Mi"
+      max:
+        cpu: "2"
+        memory: "1Gi"
+      min:
+        cpu: "10m"
+        memory: "16Mi"

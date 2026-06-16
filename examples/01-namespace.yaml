@@ -1,0 +1,8 @@
+# Namespace: isolamento lógico de recursos dentro do cluster.
+# Tudo nos exemplos seguintes vai usar o namespace "demo".
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: demo
+  labels:
+    purpose: live-kubernetes-basico

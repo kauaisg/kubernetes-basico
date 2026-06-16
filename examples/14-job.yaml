@@ -1,0 +1,18 @@
+# Job: roda um Pod até a tarefa concluir com sucesso.
+# Bom para migrações de banco, processamento batch, etc.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: pi-calc
+  namespace: demo
+spec:
+  completions: 1
+  parallelism: 1
+  backoffLimit: 3
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: pi
+          image: perl:5.34
+          command: ["perl", "-Mbignum=bpi", "-wle", "print bpi(2000)"]

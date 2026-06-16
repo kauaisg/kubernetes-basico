@@ -1,0 +1,23 @@
+# CronJob: executa Jobs em horários agendados (sintaxe cron).
+# Exemplo: a cada minuto, imprime a hora.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: hello-cron
+  namespace: demo
+spec:
+  schedule: "*/1 * * * *"
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: hello
+              image: busybox:1.36
+              args:
+                - /bin/sh
+                - -c
+                - "date; echo Olá da live de Kubernetes!"

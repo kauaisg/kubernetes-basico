@@ -1,0 +1,12 @@
+# ConfigMap com a configuração não sensível da aplicação e do Postgres
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: app-stack
+data:
+  POSTGRES_DB: "appdb"
+  POSTGRES_HOST: "postgres"
+  POSTGRES_PORT: "5432"
+  APP_ENV: "production"
+  APP_TITLE: "Live de Kubernetes - FIAP"

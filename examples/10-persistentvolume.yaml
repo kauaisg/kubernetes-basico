@@ -1,0 +1,17 @@
+# PersistentVolume (PV): recurso de armazenamento no cluster (criado pelo admin
+# ou dinamicamente por uma StorageClass). Aqui usamos hostPath só para demo no kind.
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: demo-pv
+  labels:
+    type: local
+spec:
+  capacity:
+    storage: 1Gi
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: manual
+  hostPath:
+    path: "/tmp/demo-pv"

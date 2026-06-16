@@ -1,0 +1,13 @@
+# PVC para o Postgres usando a StorageClass padrão do kind (standard - rancher.io/local-path)
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: postgres-data
+  namespace: app-stack
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: standard
+  resources:
+    requests:
+      storage: 1Gi

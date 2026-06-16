@@ -1,0 +1,7 @@
+# Namespace dedicado ao stack da aplicação
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: app-stack
+  labels:
+    purpose: live-kubernetes-basico

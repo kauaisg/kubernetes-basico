@@ -1,0 +1,22 @@
+# Ingress: regras de roteamento HTTP/HTTPS para Services dentro do cluster.
+# Precisa de um Ingress Controller instalado (ex.: NGINX Ingress).
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: nginx-ingress
+  namespace: demo
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: fiap.com.br
+      http:
+        paths:
+          - path: /swagger
+            pathType: Prefix
+            backend:
+              service:
+                name: nginx-clusterip
+                port:
+                  number: 80

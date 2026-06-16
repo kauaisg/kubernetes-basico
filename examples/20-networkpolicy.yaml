@@ -1,0 +1,22 @@
+# NetworkPolicy: regras de firewall L3/L4 entre Pods.
+# Requer um CNI compatível (Calico, Cilium...). O kind padrão NÃO aplica NetworkPolicies.
+# Exemplo: nega todo tráfego de entrada para pods do namespace, exceto de pods com label "role=frontend".
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-frontend-only
+  namespace: demo
+spec:
+  podSelector:
+    matchLabels:
+      app: nginx
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              role: frontend
+      ports:
+        - protocol: TCP
+          port: 80
